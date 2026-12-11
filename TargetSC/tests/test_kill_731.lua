@@ -6,8 +6,11 @@ local R=require('resonance');local P=require('resonance_preview')
 local C=require('resonance_controls')
 local function copy(t)local r={}for k,v in pairs(t)do r[k]=v end return r end
 local function near(a,b,e)return math.abs(a-b)<=(e or 1e-6)end
-local d=R.defaults
-assert(d.kill_seam_curve==2 and d.kill_seam_time==-1,'7.31 defaults = 7.30 look')
+-- Test8.2: the default look now carries A's seam values; pin the Test7.30
+-- ones here so these checks keep testing the same behavior.
+local d=copy(R.defaults)
+d.kill_seam_follow,d.kill_seam_grow,d.kill_seam_opacity=true,1.5,1
+d.kill_seam_curve,d.kill_seam_time=2,-1
 local o=copy(d);R.apply_colors(o);o.kill_sc_flicker=0
 local kstart=2+1e-6+o.kill_sc_freeze
 local function seam(x,t)

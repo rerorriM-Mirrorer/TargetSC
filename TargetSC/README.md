@@ -1,5 +1,55 @@
 # TargetSC — elemental resonance
 
+Skillchain and magic burst rings drawn in 3D around your target in Final
+Fantasy XI (Windower 4): each open skillchain's elements, its window, every
+magic burst that lands, and a short animation when a skillchain or burst
+finishes the target off.
+
+## Install
+
+1. Close every FFXI client (the `libs/_TargetSC.dll` renderer can't be
+   replaced while a client has it loaded).
+2. Copy the `TargetSC` folder into `Windower/addons/`.
+3. In game: `//lua load TargetSC` (add it to your autoload to keep it).
+
+Settings are saved per character in `TargetSC/data/settings.xml`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `//tsc on` / `off` | Turn the rings on or off. |
+| `//tsc display sc\|mb\|both\|off` | Skillchain rings, magic burst effects, or both (default both). |
+| `//tsc opacity <0-1>` | Overall ring opacity. |
+| `//tsc scale <0.25-3>` | Ring size around the target. |
+| `//tsc height <0.25-3>` | Raise or lower the rings to suit the target's model. |
+| `//tsc kill on\|off` | Kill animations when a skillchain or burst defeats the target. |
+| `//tsc ghost <0-1>` | How faintly the rings show through floors, walls and characters (0 = off). |
+| `//tsc frames full\|even\|classic` | Animate every frame (default) or at a lighter 30 per second. |
+| `//tsc preview demo` / `preview mb` | Watch a skillchain (with bursts) on your target, or yourself. |
+| `//tsc preview kill sc` / `kill mb` | Watch the kill animations. |
+| `//tsc preview off` | Stop a preview. |
+| `//tsc reset` | Restore the default look. |
+| `//tsc status` / `debug on\|off` | Report state; log events to `data/TargetSC-debug.log`. |
+| `//tsc restart` / `unload` | Reload or unload safely. |
+| `//tsc help` / `help tuning` | This list / every look-tuning command (advanced). |
+
+## 0.20.2 Test8.0-8.2 — TargetSC on its own
+
+- **Test8.0** The Skillchains HUD bars, learning list, demo and every
+  `//tsc sc` command were removed (`//tsc sc` now just says so). The
+  skillchain detection engine is unchanged; `data/skillchains-settings.xml`
+  is no longer read and can be deleted.
+- **Test8.1** The engine hands each event to the rings directly (no internal
+  command text built and parsed again).
+- **Test8.2** `//tsc help` lists only the commands above; `//tsc help tuning`
+  lists every look setting, all still working. New `//tsc reset`
+  (= `//tsc preset default`). The default look is Cioara's settings of
+  2026-12-11, including the SC kill seam (size .6, grow 4, opacity .6,
+  curve 8, time .9).
+
+## Changelog
+
 ## 0.19.31 unified Test7.31 — SC kill seam glyph: growth curve and its own length (Lua only)
 
 - **`//tsc kill seam curve <1-8>`** (default 2 = Test7.30): how sharply the

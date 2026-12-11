@@ -1,6 +1,6 @@
 _addon.name='TargetSC'
 _addon.author='A'
-_addon.version='0.20.1-test8.1'
+_addon.version='0.20.2-test8.2'
 _addon.commands={'tsc','targetsc'}
 
 require('chat')
@@ -132,10 +132,27 @@ local function targeting_self_or_nothing()
     local me=windower.ffxi.get_mob_by_target('me')
     return me~=nil and t.id==me.id
 end
-local function help()
-    local lines={
-        {'on|off','Enable or disable resonance drawing.'},
-        {'display sc|mb|both|off','Choose continuation, MB opportunity/effects, or both.'},
+-- Test8.2: //tsc help lists what a player needs; every look-tuning command
+-- still works and is listed by //tsc help tuning.
+local help_public={
+    {'on|off','Turn the rings on or off.'},
+    {'display sc|mb|both|off','Show skillchain rings, magic burst effects, or both (default both).'},
+    {'opacity <0-1>','Overall ring opacity.'},
+    {'scale <0.25-3>','Ring size around the target.'},
+    {'height <0.25-3>','Raise or lower the rings to suit the target\'s model.'},
+    {'kill on|off','Kill animations when a skillchain or magic burst defeats the target (default on).'},
+    {'ghost <0-1>','How faintly the rings show through floors, walls and characters (0 = off).'},
+    {'frames full|even|classic','Animate every frame (default), or at a lighter 30 per second.'},
+    {'preview demo | preview mb','Watch a skillchain (with magic bursts) on your target, or on yourself.'},
+    {'preview kill sc | preview kill mb','Watch the kill animations.'},
+    {'preview off','Stop a preview.'},
+    {'reset','Restore the default look (keeps on/off and debug).'},
+    {'status','Report what TargetSC is tracking and the renderer state.'},
+    {'debug on|off','Record events in data/TargetSC-debug.log.'},
+    {'restart | unload','Reload or unload TargetSC safely.'},
+    {'help tuning','List the look-tuning commands (advanced).'},
+}
+local help_tuning={
         {'sky cutoff <0.05-1>','Descent fraction at which sky rings reach normal radius (default .55).'},
         {'sky curve <1-8>','Bell taper exponent (default 2).'},
         {'sky hold <0-2>','Seconds at full bell span after colors settle; 0 restores immediate descent.'},
@@ -146,7 +163,6 @@ local function help()
         {'mb overall <0-1>','Master opacity for the middle ring, large MB glyph and MB flashes.'},
         {'mb intro <0-0.6>','Fresh MB-window white transition duration; 0 disables (default .6s).'},
         {'mb intro flashes 1|2','Synchronized property disc / large glyph / MB ring flashes (default 1).'},
-        {'status','Report source, timing, tracking and native renderer state.'},
         {'preview [opener|pre|chain|window|expire|closed] [property] [level]','Run one explicit local scenario.'},
         {'preview burst [element]','Local MB response preview; no game actions or bridge events.'},
         {'preview demo','Five weaponskills: opener then L1/L2/L3/Umbra, no bursts.'},
@@ -259,7 +275,6 @@ local function help()
         {'switch out <0-1>','Switching to an enemy with resonance: seconds the old one takes to fade (default .25).'},
         {'switch in <0-1>','Then the new enemy fades in over this many seconds (default .35).'},
         {'preview kill mb [element] | preview kill sc','Try the kill animations: an MB (default Fire) or an SC weapon skill defeats the target.'},
-        {'kill on|off','Kill animations when Skillchains reports the SC weapon skill or MB itself defeated the target (default on).'},
         {'kill time <0.3-5>','Length of either kill animation (1.6 s).'},
         {'kill mb gather|mb curve <number>','MB kill: seconds for the SC rings to gather at the MB ring (.35); collapse curve (4).'},
         {'kill bloom delay|time|size|opacity <number>','MB kill second bloom: after the MB\'s own (.15 s), lasting 1.2 s, to 2x MB ring, opacity .8.'},
@@ -348,7 +363,7 @@ local function help()
         {'awakening ending opacity|curve|gap <n>','Absolute opacity it reaches as the ring meets the ground glyph (1, NOT x addon opacity); ease-out power (3); below the ring (.005).'},
         {'lit flash|spin|cycle <number>','White-to-color seconds (.4); turn x the property disc (2); seconds per swap of the lit side (0 = no swap).'},
         {'lit size|opacity|depth <number> | lit fade <inner> <outer>','Size x property fill (1); opacity 0-1, NOT x addon opacity (.6); depth under the property disc (.003); center/edge (1 1).'},
-        {'preset default|classic|cioara|killala|discson|discsoff|vivid|gentle|legacy','Reset visuals. default = Cioara\'s look (2026-11-23); classic = the Test7.28 defaults; cioara = same as default; killala = the old pre-Test3 look.'},
+        {'preset default|classic|cioara|killala|discson|discsoff|vivid|gentle|legacy','Reset visuals. default = Cioara\'s look (2026-12-11); classic = the Test7.28 defaults; cioara = same as default; killala = the old pre-Test3 look.'},
         {'mb glyph height <0-2>','Burst rise of the large glyph as a fraction of the MB ring height; 1 = ring, 0 = old mb rise (default 1.1).'},
         {'mb glyph tint <0-1>','How much the large glyph takes the burst element color; 0 stays white (default 0).'},
         {'mb glyph after fade|fall','After a burst the large glyph stays risen and fades, or falls back as before (default fade).'},
@@ -412,20 +427,17 @@ local function help()
         {'mb ending fade <0-1>','Converge only: seconds the converged ring and glyph take to fade out after the MB deadline (default .4).'},
         {'mb ending blooms fade|linger','fade: blooms go out with the MB ending; linger: blooms carry on past the deadline and fade over mb ending fade (any style).'},
         {'preview self [scenario]','Preview on your own character (also automatic when targeting yourself or nothing).'},
-        {'frames classic|even|full','World animation updates: previous 30 Hz, even 30 Hz steps, or every frame (default full).'},
-        {'opacity <0-1>','Set translucent ring opacity (default 0.3).'},
-        {'scale <0.25-3>','Scale the model-relative rings.'},
         {'intensity <0-4>','Set vibration and flash strength.'},
-        {'height <0.25-3>','Adjust the model-height estimate.'},
-        {'debug on|off','Record state events in data/TargetSC-debug.log.'},
         {'sync','Refresh the shared combat state.'},
-        {'restart','Unload and reload TargetSC safely.'},
-        {'unload','Release the renderer and unload TargetSC.'},
-        {'help','Show this command list.'},
-    }
-    windower.add_to_chat(0,('TargetSC '.._addon.version..' — elemental resonance'):color(167))
+}
+local function help(which)
+    local lines=which=='tuning'and help_tuning or help_public
+    windower.add_to_chat(0,('TargetSC '.._addon.version..(which=='tuning'and' — look tuning'or'')):color(167))
     for _,line in ipairs(lines) do
         windower.add_to_chat(0,('//tsc '):color(200)..line[1]:color(207)..(' -> '):color(200)..line[2]:color(0))
+    end
+    if which=='tuning'then
+        windower.add_to_chat(0,('Tuning changes are saved per character; //tsc reset restores the default look.'):color(200))
     end
 end
 local function status()
@@ -565,7 +577,9 @@ windower.register_event('addon command',function(command,...)
         -- Test8.0: the Skillchains HUD, learning list and their commands were removed.
         say('The Skillchains HUD and learning list were removed in 0.20; the rings are unchanged.')
     elseif command=='_ready' then if settings.enabled then subscribe() end
-    elseif command=='help' then help()
+    elseif command=='help' then help((args[1] or ''):lower())
+    elseif command=='reset' then
+        visual_command('preset',{'default'})
     elseif command=='status' then status()
     elseif command=='sync' then subscribe() say('Refreshed embedded Skillchains state.')
     elseif command=='on' then

@@ -8,8 +8,11 @@ local R=require('resonance');local P=require('resonance_preview');local M=requir
 local C=require('resonance_controls')
 local function copy(t)local r={}for k,v in pairs(t)do r[k]=v end return r end
 local function near(a,b,e)return math.abs(a-b)<=(e or 1e-6)end
-local d=R.defaults
-assert(d.kill_seam_follow==true and d.kill_seam_grow==1.5 and d.kill_seam_opacity==1,'7.30 defaults')
+-- Test8.2: the default look now carries A's seam values; pin the Test7.30
+-- ones here so these checks keep testing the same behavior.
+local d=copy(R.defaults)
+d.kill_seam_follow,d.kill_seam_grow,d.kill_seam_opacity=true,1.5,1
+d.kill_seam_curve,d.kill_seam_time=2,-1
 assert(M.base.kill_seam_follow==false,'classic keeps the flash')
 assert(d.kill_seam_style=='glyph' and d.kill_time==3.1,'cioara look: one seam glyph, 3.1 s kill')
 

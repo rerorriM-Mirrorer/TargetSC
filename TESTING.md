@@ -1,5 +1,18 @@
 ## Current Development Status — 2026-12-11 (America/Chicago)
 
+- Repo/branch: `rerorriM-Mirrorer/TargetSC` `development/public-cleanup` (from `main@1de6d00`). Commits: Test8.0 `cf6d253`, Test8.1 `3b84c32`, Test8.2 (this commit).
+- installed_base: Test7.31 (`01df71d`, Live). A will back up and do a FRESH install: package = the full `TargetSC/` folder (no tests/src/docs), `TargetSC-0.20.2-Test8.2-full.zip`. Lua only; DLL 0.16.0 unchanged.
+- Asked (A, 12:15 / 13:16): remove the Skillchains HUD, learning list and `//tsc sc`; cut `//tsc help` to what a player needs with the look commands hidden under `//tsc help tuning` (A chose hidden, not deleted); A's 13:16 cioara settings.xml = the finalized default look.
+- Changes:
+  - Test8.0: deleted resonance_ui.lua, learning_ui.lua, skillchains_demo.lua, resonance_fx.lua (unused), images/ (HUD icons only), INTEGRATION.md (stale Test2 notes); sc_runtime.lua 1276 -> 393 lines (engine only; keeps update_weapon for your own aeonic weapon, chain_buff for SCH/BLU spell chains, expiry, kills); data/skillchains-settings.xml no longer read (aeonic for others fixed off); legacy Skillchains settings import removed; `//tsc sc` replies that the HUD was removed.
+  - Test8.1: targetsc_bridge emits field lists; targetsc_local passes them straight to receive_frame (no `lua c TargetSC _event` string build/parse); `_event` command kept for tests.
+  - Test8.2: `//tsc help` = 16 player commands (help_public); `//tsc help tuning` = the other 276 lines (help_tuning); `//tsc reset` = preset default. M.cioara = A's 2026-12-11 13:16 settings.xml (global + cioara; vs 7.29: glyph_shimmer_far .3, glyph_shimmer_gain .15, kill_seam_size .6, plus kill_seam_follow true, grow 4, opacity .6, curve 8, time .9). README leads with install + commands. Version `0.20.2-test8.2`.
+- Checks: `luac5.1 -p` all Lua; 90/90 CI lua5.1 lines PASS (new test_defaults_82; test_kill_730/731 pin the 7.30 seam values locally; test_addon checks the `//tsc sc` notice; test_resonance/test_local_bus/test_kill use field lists). Host only.
+- Pending: in game after a fresh install (see the testing checklist).
+- Next (optional): delete looks A has dropped (lit2, presets classic/killala, converge ending, split blends...) and the tests that pin them; possibly keep look values out of settings.xml unless tuned.
+
+## Current Development Status — 2026-12-11 (America/Chicago)
+
 - Promoted to `main`: Test7.31 (`development/kill-seam-follow@01df71d`, fast-forward; includes Test7.30 `2862263`). Version `0.19.31-unified-test7.31`, native DLL 0.16.0.
 - installed_base: Test7.31 (`01df71d`; Live, A 03:42).
 - Live (A, 03:42): "digging it" with `kill seam time .9`, `kill seam curve 8` (cioara; with size .33, grow 3, opacity .3, kill_time 3.1).
