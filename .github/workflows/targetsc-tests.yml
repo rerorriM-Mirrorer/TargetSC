@@ -1,0 +1,116 @@
+name: TargetSC tests
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua 5.1 and native build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.1 g++-mingw-w64-i686
+      - name: Build and verify native renderer
+        run: |
+          i686-w64-mingw32-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -shared -static -static-libgcc -static-libstdc++ -Wl,--no-insert-timestamp -o /tmp/_TargetSC.dll TargetSC/src/TargetSC.cpp TargetSC/src/exports.def -ld3d8
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -o /tmp/tsc-stroke TargetSC/tests/test_stroke.cpp
+          /tmp/tsc-stroke
+          g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -o /tmp/tsc-property TargetSC/tests/test_property.cpp
+          /tmp/tsc-property
+      - name: Parse every Lua file (5.1)
+        run: |
+          for f in TargetSC/*.lua TargetSC/tests/*.lua; do luac5.1 -p "$f"; done
+      - name: Lua simulations
+        run: |
+          lua5.1 TargetSC/tests/test_motion.lua
+          lua5.1 TargetSC/tests/test_mb_glyph.lua
+          lua5.1 TargetSC/tests/test_bell_burst.lua
+          lua5.1 TargetSC/tests/test_display_bell.lua
+          lua5.1 TargetSC/tests/test_mb_finish.lua
+          lua5.1 TargetSC/tests/test_terminal_intro.lua
+          lua5.1 TargetSC/tests/test_clapper.lua
+          lua5.1 TargetSC/tests/test_bloom_descent.lua
+          lua5.1 TargetSC/tests/test_resonance.lua
+          lua5.1 TargetSC/tests/test_local_bus.lua
+          lua5.1 TargetSC/tests/test_integrated_loader.lua
+          lua5.1 TargetSC/tests/test_helper_only.lua
+          lua5.1 TargetSC/tests/test_glyph_rise.lua
+          lua5.1 TargetSC/tests/test_hud_cadence.lua
+          lua5.1 TargetSC/tests/test_ring_blend.lua
+          lua5.1 TargetSC/tests/test_ring_spin.lua
+          lua5.1 TargetSC/tests/test_mb_glow.lua
+          lua5.1 TargetSC/tests/test_awakening_fade.lua
+          lua5.1 TargetSC/tests/test_opener_discs.lua
+          lua5.1 TargetSC/tests/test_awakening_until.lua
+          lua5.1 TargetSC/tests/test_awakening_links.lua
+          lua5.1 TargetSC/tests/test_opener_fade.lua
+          lua5.1 TargetSC/tests/test_opener_sections.lua
+          lua5.1 TargetSC/tests/test_opener_spin.lua
+          lua5.1 TargetSC/tests/test_opener_outline.lua
+          lua5.1 TargetSC/tests/test_link_discs.lua
+          lua5.1 TargetSC/tests/test_lightdark_rings.lua
+          lua5.1 TargetSC/tests/test_light_white.lua
+          lua5.1 TargetSC/tests/test_light_opening.lua
+          lua5.1 TargetSC/tests/test_glyph_fade.lua
+          lua5.1 TargetSC/tests/test_mb_glyph_opacity.lua
+          lua5.1 TargetSC/tests/test_mb_converge.lua
+          lua5.1 TargetSC/tests/test_burst_bloom.lua
+          lua5.1 TargetSC/tests/test_native_bloom.lua
+          lua5.1 TargetSC/tests/test_native_bloom.lua 0.9.0
+          lua5.1 TargetSC/tests/test_handoff.lua
+          lua5.1 TargetSC/tests/test_radiance_level4.lua
+          lua5.1 TargetSC/tests/test_level4_looks.lua
+          lua5.1 TargetSC/tests/test_level4_more.lua
+          lua5.1 TargetSC/tests/test_radiance_stack.lua
+          lua5.1 TargetSC/tests/test_umbra_glyph.lua
+          lua5.1 TargetSC/tests/test_umbra_endings.lua
+          lua5.1 TargetSC/tests/test_umbra_collapse.lua
+          lua5.1 TargetSC/tests/test_level4_sky.lua
+          lua5.1 TargetSC/tests/test_radiance_glyph.lua
+          lua5.1 TargetSC/tests/test_umbra_under_haze.lua
+          lua5.1 TargetSC/tests/test_level4_71.lua
+          lua5.1 TargetSC/tests/test_umbra_72.lua
+          lua5.1 TargetSC/tests/test_umbra_vanish.lua
+          lua5.1 TargetSC/tests/test_level3_spread.lua
+          lua5.1 TargetSC/tests/test_level2_spread.lua
+          lua5.1 TargetSC/tests/test_level4_collapse.lua
+          lua5.1 TargetSC/tests/test_level4_geometry.lua
+          lua5.1 TargetSC/tests/test_mb_level4_flicker.lua
+          lua5.1 TargetSC/tests/test_bare_setting.lua
+          lua5.1 TargetSC/tests/test_level4_mb_own.lua
+          lua5.1 TargetSC/tests/test_umbra_712.lua
+          lua5.1 TargetSC/tests/test_earth_713.lua
+          lua5.1 TargetSC/tests/test_converge_714.lua
+          lua5.1 TargetSC/tests/test_awakening_715.lua
+          lua5.1 TargetSC/tests/test_dark_716.lua
+          lua5.1 TargetSC/tests/test_dark_717.lua
+          lua5.1 TargetSC/tests/test_mb_718.lua
+          lua5.1 TargetSC/tests/test_until_7181.lua
+          lua5.1 TargetSC/tests/test_mb_719.lua
+          lua5.1 TargetSC/tests/test_kill_720.lua
+          lua5.1 TargetSC/tests/test_lit_721.lua
+          lua5.1 TargetSC/tests/test_awakening_ending_722.lua
+          lua5.1 TargetSC/tests/test_darkness_723.lua
+          lua5.1 TargetSC/tests/test_lit2_724.lua
+          lua5.1 TargetSC/tests/test_shimmer_725.lua
+          lua5.1 TargetSC/tests/test_mb_ending_726.lua
+          lua5.1 TargetSC/tests/test_ghost_728.lua
+          lua5.1 TargetSC/tests/test_defaults_729.lua
+          lua5.1 TargetSC/tests/test_native_ghost.lua 0.16.0
+          lua5.1 TargetSC/tests/test_native_ghost.lua 0.15.0
+          lua5.1 TargetSC/tests/test_native_sliced.lua 0.15.0
+          lua5.1 TargetSC/tests/test_native_sliced.lua 0.14.0
+          lua5.1 TargetSC/tests/test_native_sliced.lua 0.13.0
+          lua5.1 TargetSC/tests/test_radiance_glow.lua
+          lua5.1 TargetSC/tests/test_kill.lua
+          lua5.1 TargetSC/tests/test_native_kill.lua
+          lua5.1 TargetSC/tests/test_native_kill.lua 0.13.0
+          lua5.1 TargetSC/tests/test_native_kill.lua 0.11.0
+          lua5.1 TargetSC/tests/test_native_glyph.lua
+          lua5.1 TargetSC/tests/test_native_glyph.lua 0.10.0
+          lua5.1 TargetSC/tests/test_addon.lua
+          lua5.1 TargetSC/tests/test_missing.lua
+          lua5.1 TargetSC/tests/test_missing.lua mismatch
