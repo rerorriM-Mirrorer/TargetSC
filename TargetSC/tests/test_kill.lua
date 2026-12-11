@@ -7,7 +7,7 @@ local now=100
 local sent={}
 local res={spells={[144]={element=1},[150]={element=0}}}
 local B=assert(loadfile('TargetSC/targetsc_bridge.lua'))()
-local bridge=B.new({},res,function(text)sent[#sent+1]=text end,function()return now end)
+local bridge=B.new({},res,function(f)sent[#sent+1]=table.concat(f,' ')end,function()return now end) -- Test8.1: field lists
 local function last()return sent[#sent]or ''end
 bridge:subscribe({})
 local function act(category,actor,target,message,param)

@@ -10,11 +10,10 @@ local definitions={Liquefaction={'Fire',lvl=1},Fusion={'Fire','Light',lvl=2},
     Umbra={'Earth','Ice','Water','Dark',lvl=4}}
 local consumer=R.new()
 local wire={}
-local bridge=Bridge.new(definitions,{spells={[1]={element=0},[2]={element=1}}},function(command)
-    assert(not command:find(';',1,true))
-    assert(command:match('^lua c TargetSC _event '))
-    local args={}
-    for token in command:gsub('^lua c TargetSC _event ',''):gmatch('%S+') do args[#args+1]=token end
+local bridge=Bridge.new(definitions,{spells={[1]={element=0},[2]={element=1}}},function(args)
+    -- Test8.1: field lists, each one a single space/semicolon-free token.
+    assert(type(args)=='table')
+    for _,field in ipairs(args)do assert(type(field)=='string'and not field:find('[;%s]'),'clean token') end
     wire[#wire+1]=args
     local ok,why=consumer:receive(args,now)
     assert(ok,why)

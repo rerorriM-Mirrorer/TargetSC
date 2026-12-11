@@ -24,7 +24,9 @@ function M.new(definitions, resources, send, clock)
         for _,value in ipairs({...}) do parts[#parts+1]=tostring(value) end
         -- All fields are addon-generated numeric/enumerated tokens. Never
         -- forward user text or evaluate a received message as Lua.
-        local ok = pcall(send, 'lua c TargetSC _event '..table.concat(parts,' '))
+        -- Test8.1: handed straight to the ring model as a field list (no
+        -- command string built and parsed again in the same process).
+        local ok = pcall(send, parts)
         if not ok then self.failures=self.failures+1 end
     end
     function self:state(id, state, snapshot)
@@ -70,9 +72,7 @@ function M.new(definitions, resources, send, clock)
     end
     function self:stop() emit('offline') self.subscribed=false end
     function self:announce()
-        -- One lifecycle notification. A loaded TargetSC requests a snapshot;
-        -- an absent companion never changes Skillchains combat/UI behavior.
-        pcall(send,'lua c TargetSC _ready')
+        -- Test8.1: nothing to announce; TargetSC subscribes on its own load.
     end
     -- Remember what last hit each target: weapon skill (sc), confirmed magic
     -- burst (mb) or anything else (other).
