@@ -1,6 +1,6 @@
 _addon.name='TargetSC'
 _addon.author='A'
-_addon.version='0.19.30-unified-test7.30'
+_addon.version='0.19.31-unified-test7.31'
 _addon.commands={'tsc','targetsc'}
 
 require('chat')

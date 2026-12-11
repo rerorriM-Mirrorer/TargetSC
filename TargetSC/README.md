@@ -1,5 +1,17 @@
 # TargetSC — elemental resonance
 
+## 0.19.31 unified Test7.31 — SC kill seam glyph: growth curve and its own length (Lua only)
+
+- **`//tsc kill seam curve <1-8>`** (default 2 = Test7.30): how sharply the
+  center glyph's growth starts. Higher = it bursts outward fast at first,
+  then slows to a crawl as it fades. 4-6 gives a strong "pop".
+- **`//tsc kill seam time <seconds>`** (default -1 = the whole kill, `kill
+  time`): the glyph's own life. Shorter = it grows and fades out sooner while
+  the ghost halves keep going. It can't run longer than the kill.
+- Starting size is still **`//tsc kill seam size`**; end size = size x
+  `kill seam grow`; starting brightness = `kill seam opacity`.
+- Try it with `//tsc preview kill sc`.
+
 ## 0.19.30 unified Test7.30 — SC kill: the center glyph grows and fades with the ghost halves (Lua only)
 
 - With `//tsc kill seam style glyph` (the default look), the upright glyph in

@@ -1,5 +1,15 @@
 ## Current Development Status — 2026-12-11 (America/Chicago)
 
+- Repo/branch: `rerorriM-Mirrorer/TargetSC` `development/kill-seam-follow` (on Test7.30 `2862263`).
+- installed_base: Test7.30 (`2862263`; Live: A's cioara settings.xml of 03:33 carries `kill_seam_follow`, grow 3, opacity .3, size .33). Package `TargetSC-0.19.31-Test7.31.zip` = files changed since `2862263` (Lua only).
+- Live (A, 03:33): Test7.30 liked better than the old flash, "a bit too clean"; got close with grow/opacity/size; would like a rapid-in, ease-out growth and possibly a shorter seam life than the rest of the kill.
+- Changes: Test7.31. Seam glyph (follow on): growth = 1-(1-u)^`kill_seam_curve`; own life T = `kill_seam_time` (>0, capped at kill_time; -1 = kill_time); alpha life curve and growth run over T. Commands `kill seam curve <1-8>`, `kill seam time <-1-5>`. Version `0.19.31-unified-test7.31`.
+- Tunables (defaults): `kill_seam_curve` 2, `kill_seam_time` -1 (both = Test7.30 look). Suggested start: curve 5, time 1.5.
+- Checks: `luac5.1 -p` all Lua; 91/91 CI lua5.1 lines PASS incl. new `test_kill_731.lua`. Host only.
+- Pending: Test7.31 in game (`//tsc preview kill sc`).
+
+## Current Development Status — 2026-12-11 (America/Chicago)
+
 - Repo/branch: `rerorriM-Mirrorer/TargetSC` `development/kill-seam-follow` (from `main@a1241eb`).
 - installed_base: Test7.29 (`a1241eb`; Live, A's install compared file by file 2026-12-11). Package `TargetSC-0.19.30-Test7.30.zip` = files changed since `a1241eb` (Lua only; DLL 0.16.0 unchanged).
 - Live (A, 2026-12-11): wants the SC kill's vertical center glyph to expand and fade out along with the white ghost skillchain parts. MB kill: good as is.

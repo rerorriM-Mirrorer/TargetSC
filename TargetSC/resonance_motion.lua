@@ -449,6 +449,11 @@ M.defaults={opacity=0.27,scale=2,height=0.66,intensity=0.3,motion='sine',layout=
     -- kill_seam_opacity = its starting opacity (0-1). Base: off (the old flash);
     -- the default look turns it on (below M.cioara).
     kill_seam_follow=false,kill_seam_grow=1.5,kill_seam_opacity=1,
+    -- Test7.31: kill_seam_curve = ease-out power of the growth (2 = Test7.30;
+    -- higher = a faster burst at first, then slower); kill_seam_time = the
+    -- glyph's own life in s (-1 = kill_time; capped at kill_time): it grows
+    -- and fades over that span on the same shape as the halves.
+    kill_seam_curve=2,kill_seam_time=-1,
     -- Test7.13 color pass: the Earth element's color everywhere it is drawn
     -- (rings, discs, bursts). classic 176,114,48 (default, the earlier look);
     -- gold 230,190,70 (xivcrossbar spec); scission 255,165,0 (the Scission
@@ -1143,9 +1148,11 @@ local function sc_kill(out,s,now,kill,start,opts,context,f)
         elseif option(opts,'kill_seam_follow')then
             -- Test7.30: fade with the ghost halves (same curve, same flicker)
             -- and grow, ease-out, to x kill_seam_grow by kill_time.
-            local life=k>=K and 0 or (1-smooth((k-K*.3)/(K*.7)))*(k>flash and buzz or 1)
-            local u=clamp(k/K,0,1)
-            r=r*(1+(option(opts,'kill_seam_grow')-1)*(1-(1-u)^2))
+            local T=option(opts,'kill_seam_time')
+            T=(T and T>0)and min(T,K)or K -- Test7.31 own life
+            local life=k>=T and 0 or (1-smooth((k-T*.3)/(T*.7)))*(k>flash and buzz or 1)
+            local u=clamp(k/T,0,1)
+            r=r*(1+(option(opts,'kill_seam_grow')-1)*(1-(1-u)^max(1,option(opts,'kill_seam_curve'))))
             standing(option(opts,'kill_seam_opacity')*life,0,0)
         elseif k<seam then
             standing((1-smooth(k/max(.02,seam)))*flicker(now,option(opts,'kill_seam_flicker'),31,17),0,0)

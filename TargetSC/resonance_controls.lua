@@ -173,7 +173,9 @@ function M.new(settings,defaults,save,say,killala,cioara,base)
         -- Test7.20
         ['sc look']={'c','light','current'},['sc glyph']={'c','split','flash'},['seam style']={'c','line','glyphs','glyph'},['seam size']={'n',.2,4},
         -- Test7.30
-        ['seam follow']={'b'},['seam grow']={'n',1,4},['seam opacity']={'n',0,1}}
+        ['seam follow']={'b'},['seam grow']={'n',1,4},['seam opacity']={'n',0,1},
+        -- Test7.31
+        ['seam curve']={'n',1,8},['seam time']={'n',-1,5}}
     local function level4_look(command,args)
         local spec=level4_spec[command]
         local a1,a2=(args[1]or ''):lower(),(args[2]or ''):lower()
