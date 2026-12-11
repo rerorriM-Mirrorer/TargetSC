@@ -1,6 +1,6 @@
 _addon.name='TargetSC'
 _addon.author='A'
-_addon.version='0.19.31-unified-test7.31'
+_addon.version='0.20.0-test8.0'
 _addon.commands={'tsc','targetsc'}
 
 require('chat')
@@ -419,7 +419,6 @@ local function help()
         {'height <0.25-3>','Adjust the model-height estimate.'},
         {'debug on|off','Record state events in data/TargetSC-debug.log.'},
         {'sync','Refresh the shared combat state.'},
-        {'sc <command>','Control Skillchains HUD and learning (e.g. //tsc sc help).'},
         {'restart','Unload and reload TargetSC safely.'},
         {'unload','Release the renderer and unload TargetSC.'},
         {'help','Show this command list.'},
@@ -563,9 +562,8 @@ windower.register_event('addon command',function(command,...)
         -- Legacy test/protocol entry point; live traffic uses the direct local bus.
         receive_frame(args)
     elseif command=='sc' then
-        if sc_runtime then
-            sc_runtime.command(args[1] or 'help',unpack(args,2))
-        else say('Embedded Skillchains engine is not ready.') end
+        -- Test8.0: the Skillchains HUD, learning list and their commands were removed.
+        say('The Skillchains HUD and learning list were removed in 0.20; the rings are unchanged.')
     elseif command=='_ready' then if settings.enabled then subscribe() end
     elseif command=='help' then help()
     elseif command=='status' then status()
@@ -941,20 +939,4 @@ windower.register_event('unload',function()
     clear() if native then native.stop() end
 end)
 
--- One-time, non-destructive import of the previous companion's complete XML,
--- including character-specific sections. Never overwrite integrated data.
-local function import_skillchains_settings()
-    local destination=addon_path..'data/skillchains-settings.xml'
-    local present=io.open(destination,'rb')
-    if present then present:close() return end
-    local original=io.open(addon_path..'../Skillchains/data/settings.xml','rb')
-    if not original then return end
-    local bytes=original:read('*a') original:close()
-    if not bytes or #bytes>2097152 or not bytes:find('<',1,true) then return end
-    local dir=addon_path..'data/'
-    if not windower.dir_exists(dir) then windower.create_dir(dir) end
-    local output=io.open(destination,'wb')
-    if output then output:write(bytes) output:close() debug('imported legacy Skillchains settings') end
-end
-import_skillchains_settings()
 sc_runtime=require('sc_runtime')

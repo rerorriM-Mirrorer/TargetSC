@@ -36,10 +36,9 @@ for k,v in pairs(M.base)do
     assert(c[k]==v,'classic restores base: '..k)
 end
 assert(b.frames=='full'and a.enabled==true)
--- HUD ribbons off by default (data/skillchains-settings.xml)
+-- Test8.0: the HUD is gone; the engine no longer loads skillchains-settings.xml.
 local f=io.open('TargetSC/sc_runtime.lua','rb')local src=f:read('*a')f:close()
-assert(src:find("mode='learn', display='off'",1,true),'HUD display default off')
-assert(src:find("opts.display,opts.mode,opts.names,opts.scale='off'",1,true),'sc default resets display off')
+assert(not src:find('config.load',1,true)and not src:find('resonance_ui',1,true),'no HUD, no HUD settings')
 local g=io.open('TargetSC/TargetSC.lua','rb')local tsc=g:read('*a')g:close()
 assert(tsc:find("frames='full'}",1,true),'frames default full')
 print(('PASS Test7.29 defaults: %d of %d visuals follow Cioara; presets default/cioara/classic.'):format(changed,n))

@@ -36,9 +36,7 @@ jobs:
           lua5.1 TargetSC/tests/test_resonance.lua
           lua5.1 TargetSC/tests/test_local_bus.lua
           lua5.1 TargetSC/tests/test_integrated_loader.lua
-          lua5.1 TargetSC/tests/test_helper_only.lua
           lua5.1 TargetSC/tests/test_glyph_rise.lua
-          lua5.1 TargetSC/tests/test_hud_cadence.lua
           lua5.1 TargetSC/tests/test_ring_blend.lua
           lua5.1 TargetSC/tests/test_ring_spin.lua
           lua5.1 TargetSC/tests/test_mb_glow.lua
