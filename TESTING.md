@@ -1,5 +1,16 @@
 ## Current Development Status — 2026-12-11 (America/Chicago)
 
+- Repo/branch: `rerorriM-Mirrorer/TargetSC` `development/kill-seam-follow` (from `main@a1241eb`).
+- installed_base: Test7.29 (`a1241eb`; Live, A's install compared file by file 2026-12-11). Package `TargetSC-0.19.30-Test7.30.zip` = files changed since `a1241eb` (Lua only; DLL 0.16.0 unchanged).
+- Live (A, 2026-12-11): wants the SC kill's vertical center glyph to expand and fade out along with the white ghost skillchain parts. MB kill: good as is.
+- Changes: Test7.30. `sc_kill`, seam style `glyph`: with `kill_seam_follow` the glyph's alpha = `kill_seam_opacity` x the ghost halves' life curve (1 until kill_time x .3, smooth to 0 at kill_time) x their flicker (`kill sc flicker`), radius x (1 + (grow-1) x ease-out(k/kill_time)). Off = Test7.20 flash (`kill sc seam` s). Base (`preset classic`) off; default look on. Commands `kill seam follow|grow|opacity` (table-driven parser). Version `0.19.30-unified-test7.30`.
+- Tunables (defaults): `kill_seam_follow` true (classic false), `kill_seam_grow` 1.5 (1-4), `kill_seam_opacity` 1 (0-1). Related existing: `kill_time` 3.1, `kill_seam_size` 3, `kill_sc_ghost` .6, `kill_sc_flicker` .1.
+- Checks: `luac5.1 -p` all Lua; 90/90 CI lua5.1 lines PASS incl. new `test_kill_730.lua` (preview kill sc path: stays past the seam time, grows, alpha on the ghost curve, halves lose the same share, gone at kill_time, opacity scales, follow off = old flash, commands). `test_defaults_729` allows the Test7.30 addition; `test_integrated_loader` version bumped. Host only.
+- Pending: Test7.30 in game (`//tsc preview kill sc`; real SC kill).
+- Next: decouple the Skillchains HUD/learning list and simplify settings for a public test build.
+
+## Current Development Status — 2026-12-11 (America/Chicago)
+
 - Repo/branch: `rerorriM-Mirrorer/TargetSC` `main` (new home). First commit = TargetSC unified Test7.29 exactly as A has it installed (Verified: A's install zip `TargetSC-bak-known-good-2026-12-11` compared file by file against Skillchains `6841da8`; every runtime file is byte-identical). History before this lives in `rerorriM-Mirrorer/Skillchains` (master@3ca21ac, marker `known-good/targetsc-0.19.29-test7.29`).
 - installed_base: Test7.29 (this commit; Live, A 2026-12-11).
 - Live (A, 2026-12-11): ghost pass (7.28), Umbra glyph shimmer (7.26/7.27) and MB-ending glyph meet (7.26) show no issues. MB kill animation: good as is.

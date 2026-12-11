@@ -7,7 +7,10 @@ assert(R.defaults==M.defaults and R.base==M.base and R.cioara==M.cioara)
 local n,changed=0,0
 for k,v in pairs(M.base)do
     n=n+1
-    if M.cioara[k]~=nil then assert(M.defaults[k]==M.cioara[k],'default follows cioara: '..k)
+    -- Test7.30: later additions to the default look override base and cioara.
+    local later={kill_seam_follow=true}
+    if later[k]~=nil then assert(M.defaults[k]==later[k],'Test7.30 default: '..k)
+    elseif M.cioara[k]~=nil then assert(M.defaults[k]==M.cioara[k],'default follows cioara: '..k)
     else assert(M.defaults[k]==v,'default keeps base: '..k)end
     if M.defaults[k]~=v then changed=changed+1 end
 end

@@ -99,6 +99,7 @@ jobs:
           lua5.1 TargetSC/tests/test_mb_ending_726.lua
           lua5.1 TargetSC/tests/test_ghost_728.lua
           lua5.1 TargetSC/tests/test_defaults_729.lua
+          lua5.1 TargetSC/tests/test_kill_730.lua
           lua5.1 TargetSC/tests/test_native_ghost.lua 0.16.0
           lua5.1 TargetSC/tests/test_native_ghost.lua 0.15.0
           lua5.1 TargetSC/tests/test_native_sliced.lua 0.15.0

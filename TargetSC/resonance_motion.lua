@@ -442,6 +442,13 @@ M.defaults={opacity=0.27,scale=2,height=0.66,intensity=0.3,motion='sine',layout=
     -- cut faces, riding apart with the halves) | glyph (one upright glyph in
     -- place of the flashing line); kill_seam_size x half the ring span.
     kill_sc_look='light',kill_sc_glyph='split',kill_seam_style='line',kill_seam_size=1,
+    -- Test7.30 seam glyph (`kill seam style glyph`): kill_seam_follow on = the
+    -- upright glyph stays through the kill and fades on the white ghost halves'
+    -- curve and flicker instead of flashing out after `kill sc seam` s, while
+    -- growing (ease-out) from its size to x kill_seam_grow by kill_time;
+    -- kill_seam_opacity = its starting opacity (0-1). Base: off (the old flash);
+    -- the default look turns it on (below M.cioara).
+    kill_seam_follow=false,kill_seam_grow=1.5,kill_seam_opacity=1,
     -- Test7.13 color pass: the Earth element's color everywhere it is drawn
     -- (rings, discs, bursts). classic 176,114,48 (default, the earlier look);
     -- gold 230,190,70 (xivcrossbar spec); scission 255,165,0 (the Scission
@@ -620,6 +627,8 @@ M.base=M.defaults
 M.defaults={}
 for k,v in pairs(M.base)do M.defaults[k]=v end
 for k,v in pairs(M.cioara)do if M.base[k]~=nil then M.defaults[k]=v end end
+-- Test7.30: later additions to the default look (A asked after Test7.29).
+M.defaults.kill_seam_follow=true
 local function muted(c)
     local value=max(c[1],c[2],c[3])
     return {(.75*c[1]+.25*value)*.82,(.75*c[2]+.25*value)*.82,(.75*c[3]+.25*value)*.82}
@@ -1131,6 +1140,13 @@ local function sc_kill(out,s,now,kill,start,opts,context,f)
                 local sign=side==1 and 1 or -1
                 standing(max(vis,k<flash and 1 or 0),nx*sep*sign,ny*sep*sign)
             end
+        elseif option(opts,'kill_seam_follow')then
+            -- Test7.30: fade with the ghost halves (same curve, same flicker)
+            -- and grow, ease-out, to x kill_seam_grow by kill_time.
+            local life=k>=K and 0 or (1-smooth((k-K*.3)/(K*.7)))*(k>flash and buzz or 1)
+            local u=clamp(k/K,0,1)
+            r=r*(1+(option(opts,'kill_seam_grow')-1)*(1-(1-u)^2))
+            standing(option(opts,'kill_seam_opacity')*life,0,0)
         elseif k<seam then
             standing((1-smooth(k/max(.02,seam)))*flicker(now,option(opts,'kill_seam_flicker'),31,17),0,0)
         end

@@ -1,5 +1,19 @@
 # TargetSC — elemental resonance
 
+## 0.19.30 unified Test7.30 — SC kill: the center glyph grows and fades with the ghost halves (Lua only)
+
+- With `//tsc kill seam style glyph` (the default look), the upright glyph in
+  the center of an SC kill no longer flashes out after `kill sc seam` seconds.
+  It stays through the whole kill, fades on the same curve and flicker as the
+  white ghost halves, and grows smoothly (fast, then slowing) to 1.5x its size
+  by the end (`kill time`).
+- **`//tsc kill seam follow on|off`** (default on; `off` = the old quick flash).
+- **`//tsc kill seam grow <1-4>`** (default 1.5): how big it gets by the end.
+- **`//tsc kill seam opacity <0-1>`** (default 1): how bright it starts.
+- `//tsc preset classic` keeps the old flash. Saved settings keep any values
+  you set before; these three are new, so everyone gets the defaults.
+- Try it with `//tsc preview kill sc`.
+
 ## 0.19.29 unified Test7.29 — Cioara's look is the default; HUD ribbons off (Lua only)
 
 - **Defaults = Cioara's settings.xml of 2026-11-23** (global + cioara merged;
