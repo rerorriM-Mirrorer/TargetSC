@@ -1,5 +1,13 @@
 ## Current Development Status — 2026-12-11 (America/Chicago)
 
+- Promoted to `main`: Test7.31 (`development/kill-seam-follow@01df71d`, fast-forward; includes Test7.30 `2862263`). Version `0.19.31-unified-test7.31`, native DLL 0.16.0.
+- installed_base: Test7.31 (`01df71d`; Live, A 03:42).
+- Live (A, 03:42): "digging it" with `kill seam time .9`, `kill seam curve 8` (cioara; with size .33, grow 3, opacity .3, kill_time 3.1).
+- Checks: none rerun (docs only; 91/91 PASS on `01df71d`).
+- Next: decouple the Skillchains HUD/learning list and simplify for a public test build; A's kill seam values (time .9, curve 8, size .33, grow 3, opacity .3) become the defaults then, with the rest of Cioara's look.
+
+## Current Development Status — 2026-12-11 (America/Chicago)
+
 - Repo/branch: `rerorriM-Mirrorer/TargetSC` `development/kill-seam-follow` (on Test7.30 `2862263`).
 - installed_base: Test7.30 (`2862263`; Live: A's cioara settings.xml of 03:33 carries `kill_seam_follow`, grow 3, opacity .3, size .33). Package `TargetSC-0.19.31-Test7.31.zip` = files changed since `2862263` (Lua only).
 - Live (A, 03:33): Test7.30 liked better than the old flash, "a bit too clean"; got close with grow/opacity/size; would like a rapid-in, ease-out growth and possibly a shorter seam life than the rest of the kill.
